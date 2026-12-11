@@ -1,0 +1,55 @@
+<div class="contenedor">
+  <h1>Gestión de Venta de Mezcal</h1>
+
+  <form class="tarjeta-form" (ngSubmit)="guardarMezcal()">
+    <div class="campo">
+      <label>Nombre del mezcal</label>
+      <input [(ngModel)]="nuevoMezcal.nombre" name="nombre" placeholder="Ej. Mezcal Artesanal Cenizo" required />
+    </div>
+
+    <div class="campo">
+      <label>Tipo de agave</label>
+      <input [(ngModel)]="nuevoMezcal.tipo_agave" name="tipo_agave" placeholder="Ej. Cenizo, Espadín, Tobalá" required />
+    </div>
+
+    <div class="fila">
+      <div class="campo">
+        <label>Grados de alcohol (%)</label>
+        <input type="number" step="0.1" [(ngModel)]="nuevoMezcal.grados_alcohol" name="grados" required />
+      </div>
+
+      <div class="campo">
+        <label>Precio ($ MXN)</label>
+        <input type="number" [(ngModel)]="nuevoMezcal.precio" name="precio" required />
+      </div>
+
+      <div class="campo">
+        <label>Stock (botellas)</label>
+        <input type="number" [(ngModel)]="nuevoMezcal.stock" name="stock" required />
+      </div>
+    </div>
+
+    <button type="submit">Registrar Mezcal</button>
+  </form>
+
+  <h2>Catálogo disponible en Base de Datos</h2>
+
+  @if (mezcales().length === 0) {
+    <p class="vacio">No hay mezcales registrados aún. Agrega uno arriba o ejecuta los INSERT en MySQL.</p>
+  } @else {
+    <ul class="lista-mezcales">
+      @for (item of mezcales(); track item.id_producto) {
+        <li class="item-mezcal">
+          <div>
+            <strong>{{ item.nombre }}</strong>
+            <span class="agave">{{ item.tipo_agave }} · {{ item.grados_alcohol }}°</span>
+          </div>
+          <div class="precio-stock">
+            <span class="precio">${{ item.precio }} MXN</span>
+            <span class="stock">Stock: {{ item.stock }}</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
